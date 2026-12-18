@@ -1,0 +1,36 @@
+export const tokens = {
+  color: {
+    canvas: "#F7F1E3",
+    canvasAlt: "#EFE6D2",
+    ink: "#1A1A1A",
+    inkMuted: "#5B564C",
+    inkSubtle: "#8A8478",
+    coral: "#E8603C",
+    coralSoft: "#FBE4DC",
+    butter: "#F2C94C",
+    butterSoft: "#FBF2D0",
+    seafoam: "#7FC8A9",
+    seafoamSoft: "#DFF1E8",
+    line: "#D9CFBB",
+    danger: "#C0392B",
+    white: "#FFFFFF",
+  },
+  radius: { sm: 8, md: 14, lg: 20, pill: 999 },
+  space: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 },
+  type: {
+    display: { size: 32, weight: "700", lineHeight: 38, family: "Fraunces" },
+    title: { size: 24, weight: "700", lineHeight: 30, family: "Fraunces" },
+    body: { size: 16, weight: "400", lineHeight: 24, family: "Inter" },
+    small: { size: 13, weight: "500", lineHeight: 18, family: "Inter" },
+    mono: { size: 12, weight: "500", lineHeight: 16, family: "JetBrains Mono" },
+  },
+  shadow: {
+    card: {
+      shadowColor: "#1A1A1A",
+      shadowOpacity: 0.06,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 2,
+    },
+  },
+} as const;
