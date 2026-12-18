@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+coverage
+.vercel
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.tsbuildinfo
+.env*
+node_modules/

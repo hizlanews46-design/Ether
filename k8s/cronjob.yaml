@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: aether-desk-void-expired-holds
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 120
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: void-expired-holds
+              image: postgres:16-alpine
+              env:
+                - name: DIRECT_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: aether-desk-secrets
+                      key: DIRECT_URL
+              command: ["sh", "-c"]
+              args:
+                - psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "SELECT void_expired_holds();"
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  cpu: 100m
+                  memory: 64Mi

@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-server
+coverage
+.git
+.github
+.vercel
+.env
+.env.*
+!.env.example
+tests
+k8s
+*.md
+*.log
+aether-desk-production.zip

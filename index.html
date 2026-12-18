@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Aether Desk</title>
+  <link rel="icon" href="/emblem.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" />
+  <style>
+    :root{--bg:#0f172a;--panel:#111c33;--line:#22304f;--fg:#e6ecf8;--mut:#8a98b8;--acc:#6ee7d8}
+    *{box-sizing:border-box}
+    html,body,#root{height:100%;margin:0}
+    body{background:var(--bg);color:var(--fg);font-family:Inter,"Hind Siliguri",system-ui,sans-serif}
+    .shell{display:flex;flex-direction:column;height:100dvh}
+    button{font:inherit;color:inherit;cursor:pointer}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;margin:0 2px;animation:bounce 1s infinite}
+    .dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 #f43f5e88}100%{box-shadow:0 0 0 14px #f43f5e00}}
+    .tabs{display:flex;height:36px;overflow-x:auto;scrollbar-width:none;background:#0a1224}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{display:flex;align-items:center;gap:6px;padding:0 12px;min-width:110px;max-width:200px;border:0;background:transparent;color:var(--mut);font-size:12px;white-space:nowrap;flex:0 0 auto}
+    .tab[aria-selected=true]{background:var(--panel);color:var(--fg);border-radius:8px 8px 0 0}
+    .omni{display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--panel);position:relative}
+    .pill{flex:1;display:flex;align-items:center;gap:8px;border-radius:9999px;background:#0b1530;border:1px solid var(--line);padding:6px 14px;min-width:0}
+    .pill input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit}
+    .dock{display:none;position:sticky;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:#0a1224;border-top:1px solid var(--line)}
+    @media(max-width:768px){.dock{display:flex;justify-content:space-around}.tabs{display:none}.hide-m{display:none!important}}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
