@@ -83,3 +83,4 @@ Set the image in `k8s/deployment.yaml` to your registry path first. `k8s/cronjob
 - Server-only SQL functions are revoked from `anon`/`authenticated` and granted to `service_role`.
 - Upstream provider names/headers never reach the browser: responses use a fixed header whitelist and re-framed SSE.
 # Ether
+# Ether
